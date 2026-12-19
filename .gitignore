@@ -1,0 +1,38 @@
+# Environment & secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Java / Maven build output
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.log
+
+# Local runtime data
+backend/data/
+data/
+.local-store/
+
+# Node / Frontend
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+
+# AWS SAM / LocalStack
+.aws-sam/
+samconfig.toml
+.localstack/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Generated archives
+*.zip

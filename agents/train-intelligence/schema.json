@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TrainIntelligenceAgentOutput",
+  "type": "object",
+  "required": [
+    "agent",
+    "validTrainNumbers",
+    "firstTrainNumber",
+    "connectingTrainNumber",
+    "stationValid",
+    "delayStatus",
+    "estimatedArrivalVerified",
+    "dataQuality",
+    "isStale",
+    "missingFields",
+    "anomalies",
+    "summary",
+    "confidence"
+  ],
+  "properties": {
+    "agent": { "type": "string", "const": "TrainIntelligenceAgent" },
+    "validTrainNumbers": { "type": "boolean" },
+    "firstTrainNumber": { "type": "string" },
+    "connectingTrainNumber": { "type": "string" },
+    "stationValid": { "type": "boolean" },
+    "delayMinutes": { "type": ["integer", "null"] },
+    "delayStatus": {
+      "type": "string",
+      "enum": ["ON_TIME", "MINOR_DELAY", "MAJOR_DELAY", "UNKNOWN"]
+    },
+    "estimatedArrivalVerified": { "type": "boolean" },
+    "dataQuality": {
+      "type": "string",
+      "enum": ["COMPLETE", "PARTIAL", "STALE", "INVALID"]
+    },
+    "isStale": { "type": "boolean" },
+    "missingFields": { "type": "array", "items": { "type": "string" } },
+    "anomalies": { "type": "array", "items": { "type": "string" } },
+    "summary": { "type": "string", "minLength": 1 },
+    "confidence": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] }
+  },
+  "additionalProperties": false
+}

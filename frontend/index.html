@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOG MODE — Smart Train Connection Risk Alert System</title>
+  <meta name="description" content="Your connection. Our intelligence. Smart train connection risk monitoring with deterministic Java calculation and three modular Claude AI agents." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Global Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay hidden" role="status" aria-live="assertive">
+    <div class="loader-card">
+      <div class="loader-track">
+        <div class="loader-train"></div>
+      </div>
+      <div id="loading-text" class="loader-text">Analysing train connection…</div>
+    </div>
+  </div>
+
+  <!-- Global Landing / Public View -->
+  <div id="landing-view" class="view">
+    <div class="hero-media-wrap">
+      <img
+        src="assets/images/hero-foggy-railway.jpg"
+        alt="Modern railway tracks curving through early morning fog with distant illuminated train signals"
+        class="hero-bg-img"
+        decoding="async"
+        data-fallback="foggy-rail"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <header class="landing-nav">
+        <div class="brand-lockup">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="8" fill="url(#fmGrad1)"/>
+              <path d="M7 11.5h14M7 16.5h10M7 21h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="20.5" cy="19.5" r="3" fill="#c4b5fd"/>
+              <defs>
+                <linearGradient id="fmGrad1" x1="0" y1="0" x2="28" y2="28">
+                  <stop stop-color="#4f46e5"/>
+                  <stop offset="1" stop-color="#9333ea"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">FOG MODE</span>
+            <span class="brand-tag">Your connection. Our intelligence.</span>
+          </div>
+        </div>
+        <nav class="landing-links" aria-label="Landing sections">
+          <a href="#how-it-works">How It Works</a>
+          <a href="#visual-showcase">Railway Tech</a>
+          <a href="#architecture">Architecture</a>
+        </nav>
+        <div class="landing-nav-actions">
+          <span id="landing-ai-badge" class="status-pill pill-demo">DEMO AI</span>
+          <span class="status-pill pill-simulated">SIMULATED DATA</span>
+          <button class="btn btn-ghost-light" data-nav="auth">Sign In</button>
+          <button class="btn btn-primary" data-nav="dashboard">Open Dashboard</button>
+        </div>
+      </header>
+
+      <main class="landing-hero">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            Cloud-Native Java 21 · AWS SAM · 3-Agent Claude Architecture
+          </div>
+          <h1 class="hero-title">
+            Never Miss Your Next <span class="gradient-text">Connection</span>.
+          </h1>
+          <p class="hero-subtitle">
+            Intelligent train connection monitoring that helps passengers understand delays,
+            connection risks and journey uncertainty.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary btn-lg" data-nav="add-journey">
+              Plan My Journey
+            </button>
+            <a class="btn btn-outline-light btn-lg" href="#how-it-works">
+              Explore How It Works
+            </a>
+            <button class="btn btn-ghost-light btn-lg" data-nav="dashboard">
+              View Dashboard
+            </button>
+          </div>
+          <div class="hero-trust-row">
+            <span>✓ Deterministic Java buffer engine</span>
+            <span>✓ Zero fabricated train timings</span>
+            <span>✓ Explicit DEMO vs REAL AI status</span>
+          </div>
+        </div>
+
+        <div class="hero-preview-card">
+          <div class="preview-header">
+            <div>
+              <div class="preview-label">LIVE-STYLE PREVIEW · SIMULATED DATA</div>
+              <div class="preview-route">Train 12627 → Train 12259 · Agra Cantt (AGC)</div>
+            </div>
+            <span class="risk-badge risk-high">HIGH RISK</span>
+          </div>
+          <div class="preview-buffer-row">
+            <div class="preview-buffer-num">+7<span>min</span></div>
+            <div class="preview-buffer-desc">
+              <strong>Remaining buffer after 15 min transfer</strong>
+              <div>Departure 15:10 − (ETA 14:48 + 15m transfer) = 7 min</div>
+            </div>
+          </div>
+
+          <!-- Animated Railway Route Preview -->
+          <div class="animated-route-box route-dark" aria-label="Animated railway route connecting two stations">
+            <svg class="route-svg" viewBox="0 0 460 88" fill="none" role="img" aria-label="Train moving along railway line between First Train, Agra Cantt Junction, and Connecting Train">
+              <defs>
+                <linearGradient id="railGlowHero" x1="20" y1="0" x2="440" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6366f1"/>
+                  <stop offset="0.5" stop-color="#a855f7"/>
+                  <stop offset="1" stop-color="#ef4444"/>
+                </linearGradient>
+              </defs>
+              <path d="M36 46 C 120 46, 150 22, 230 46 C 310 70, 340 46, 424 46" stroke="rgba(148,163,184,0.3)" stroke-width="6" stroke-linecap="round"/>
+              <path id="heroRoutePath" d="M36 46 C 120 46, 150 22, 230 46 C 310 70, 340 46, 424 46" stroke="url(#railGlowHero)" stroke-width="3.5" stroke-dasharray="10 8" stroke-linecap="round" class="rail-dash-anim"/>
+              <!-- Station Nodes -->
+              <circle cx="36" cy="46" r="8" fill="#4f46e5" stroke="#fff" stroke-width="2.5"/>
+              <circle cx="230" cy="46" r="9" fill="#a855f7" stroke="#fff" stroke-width="2.5"/>
+              <circle cx="424" cy="46" r="8" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>
+              <!-- Moving Train Indicator -->
+              <g class="moving-train-hero">
+                <rect x="-14" y="-7" width="28" height="14" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+                <rect x="-9" y="-3" width="6" height="5" rx="1" fill="#4f46e5"/>
+                <rect x="-1" y="-3" width="6" height="5" rx="1" fill="#4f46e5"/>
+                <circle cx="10" cy="0" r="2" fill="#f59e0b"/>
+                <animateMotion dur="5.5s" repeatCount="indefinite" rotate="auto">
+                  <mpath href="#heroRoutePath"/>
+                </animateMotion>
+              </g>
+              <text x="36" y="76" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">12627 ETA 14:48</text>
+              <text x="230" y="76" text-anchor="middle" fill="#ddd6fe" font-size="10" font-weight="700">AGC · 15m Transfer</text>
+              <text x="424" y="76" text-anchor="middle" fill="#fecaca" font-size="10" font-weight="600">12259 Dep 15:10</text>
+            </svg>
+          </div>
+
+          <div class="preview-agents">
+            <div class="pa-chip"><span class="dot-indigo"></span> Train Intelligence</div>
+            <div class="pa-chip"><span class="dot-purple"></span> Risk Analysis</div>
+            <div class="pa-chip"><span class="dot-violet"></span> Journey Assistant</div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Visual Showcase Gallery (Local Royalty-Free / Original Generated Assets) -->
+    <section id="visual-showcase" class="landing-section">
+      <div class="section-heading">
+        <span class="section-eyebrow">Built for Real-World Railway Corridors</span>
+        <h2>Fog-ready intelligence from track to platform.</h2>
+        <p>Original local visual assets illustrating modern passenger rail, foggy junctions, and connected multi-train journeys.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <div class="img-frame">
+            <img src="assets/images/modern-passenger-train.jpg" alt="Sleek modern electric passenger express train traveling along electrified tracks in light morning mist" loading="lazy" decoding="async" data-fallback="modern-train" />
+          </div>
+          <figcaption>
+            <strong>Express Telemetry Validation</strong>
+            <span>Agent 1 validates train numbers, delays, and ETA freshness before risk scoring begins.</span>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <div class="img-frame">
+            <img src="assets/images/railway-junction-station.jpg" alt="Modern railway junction station platform at twilight under glass and steel canopy with light fog" loading="lazy" decoding="async" data-fallback="junction-station" />
+          </div>
+          <figcaption>
+            <strong>Junction Transfer Buffer</strong>
+            <span>Accounts for real platform walk and station transfer time between arriving and departing trains.</span>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <div class="img-frame">
+            <img src="assets/images/connection-route-illustration.jpg" alt="Illustration of two connected railway stations linked by a glowing curved rail path through layered fog" loading="lazy" decoding="async" data-fallback="route-art" />
+          </div>
+          <figcaption>
+            <strong>Connected Route Intelligence</strong>
+            <span>Visualizes risk levels clearly as LOW, MODERATE, HIGH, or exceeded transfer window.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- How It Works / Three Claude Agents -->
+    <section id="how-it-works" class="landing-section landing-features">
+      <div class="section-heading">
+        <span class="section-eyebrow">Three Independent Claude AI Agents</span>
+        <h2>How FOG MODE protects your connection.</h2>
+        <p>Java calculates the exact buffer first. Three modular Claude-powered agents explain the risk, flag uncertainty, and guide next steps without inventing data.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon indigo">01</div>
+          <h3>Train Intelligence Agent</h3>
+          <p>Validates train numbers and stations, quantifies delays, verifies ETA consistency, and flags stale or missing fields without inventing values.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon purple">02</div>
+          <h3>Connection Risk Agent</h3>
+          <p>Explains Java's deterministic buffer math (<code>Departure − [ETA + Transfer]</code>) and surfaces uncertainty factors. Cannot contradict deterministic risk tiers.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon navy">03</div>
+          <h3>Passenger Journey Assistant</h3>
+          <p>Turns technical findings into calm next steps. Never guarantees a connection and only mentions alternative trains when verified data is supplied.</p>
+        </article>
+      </div>
+
+      <div id="architecture" class="landing-architecture-strip">
+        <div class="arch-item"><strong>Backend</strong><span>Java 21 · AWS Lambda · API Gateway</span></div>
+        <div class="arch-item"><strong>Data &amp; Auth</strong><span>Amazon DynamoDB · Cognito · S3</span></div>
+        <div class="arch-item"><strong>AI Layer</strong><span>3 Independent Claude Agents</span></div>
+        <div class="arch-item"><strong>Frontend</strong><span>HTML/CSS/JS · Amplify Hosting</span></div>
+      </div>
+
+      <div class="landing-cta-banner">
+        <div>
+          <h3>Ready to test a foggy connection scenario?</h3>
+          <p>Launch the interactive dashboard with pre-seeded demo journeys or enter your own itinerary.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-lg" data-nav="dashboard">Launch Dashboard</button>
+          <button class="btn btn-outline-light btn-lg" data-nav="add-journey">Plan My Journey</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-name" style="margin-bottom:6px;">FOG MODE</div>
+          <p style="margin:0;max-width:300px;line-height:1.5;">Smart Train Connection Risk Alert System built with Java 21, AWS SAM serverless architecture, and three modular Claude AI agents.</p>
+        </div>
+        <div>
+          <strong class="footer-title">Platform</strong>
+          <a href="#" data-nav="dashboard">Passenger Dashboard</a>
+          <a href="#" data-nav="add-journey">Plan My Journey</a>
+          <a href="#" data-nav="agents">AI Agent Monitoring</a>
+          <a href="#" data-nav="history">Journey History</a>
+        </div>
+        <div>
+          <strong class="footer-title">Transparency</strong>
+          <span>LOW risk: ≥ 30 min buffer</span>
+          <span>MODERATE: 10–29 min buffer</span>
+          <span>HIGH risk: &lt; 10 min / negative</span>
+          <span style="opacity:.75;">Project-defined demo thresholds only.</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>FOG MODE — Innovation Challenge Edition</span>
+        <span>Simulated demo telemetry active unless an authorised railway API is configured.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Auth View (Login & Registration) -->
+  <div id="auth-view" class="view hidden">
+    <div class="auth-shell">
+      <div class="auth-aside">
+        <img
+          src="assets/images/railway-junction-station.jpg"
+          alt="Illuminated modern railway junction station platform at twilight"
+          class="auth-aside-bg"
+          loading="lazy"
+          decoding="async"
+          data-fallback="junction-station"
+        />
+        <div class="auth-aside-overlay" aria-hidden="true"></div>
+        <div class="auth-aside-content">
+        <button class="btn btn-ghost-light btn-sm back-home-btn" data-nav="landing">← Back to Overview</button>
+        <div class="brand-lockup auth-brand">
+          <div class="brand-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="8" fill="url(#fmGrad2)"/>
+              <path d="M7 11.5h14M7 16.5h10M7 21h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="20.5" cy="19.5" r="3" fill="#c4b5fd"/>
+              <defs><linearGradient id="fmGrad2" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#4f46e5"/><stop offset="1" stop-color="#9333ea"/></linearGradient></defs>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">FOG MODE</span>
+            <span class="brand-tag">Your connection. Our intelligence.</span>
+          </div>
+        </div>
+        <h2>Secure passenger access for multi-train journeys.</h2>
+        <p class="auth-aside-copy">
+          Production deployments enforce <strong>Amazon Cognito User Pools</strong> via API Gateway JWT authorizers.
+          Local demo mode runs signed <strong>PBKDF2 + HMAC-SHA256</strong> session tokens scoped per user.
+        </p>
+        <div class="demo-creds-box">
+          <div class="demo-creds-title">Pre-Seeded Demo Account</div>
+          <div><strong>Email:</strong> <code>demo@fogmode.in</code></div>
+          <div><strong>Password:</strong> <code>FogMode@2026</code></div>
+          <button id="btn-fill-demo" type="button" class="btn btn-outline-light btn-sm">Auto-Fill Demo Credentials</button>
+        </div>
+        </div>
+      </div>
+
+      <div class="auth-card-wrap">
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist">
+            <button id="tab-login" class="auth-tab active" role="tab" type="button">Sign In</button>
+            <button id="tab-register" class="auth-tab" role="tab" type="button">Create Account</button>
+          </div>
+
+          <div id="auth-mode-notice" class="inline-notice notice-info">
+            Auth Mode: <strong>DEMO LOCAL SESSION</strong> (Cognito User Pool configured in <code>infrastructure/template.yaml</code>)
+          </div>
+
+          <form id="login-form" class="form-stack">
+            <label>
+              <span>Email address</span>
+              <input type="email" id="login-email" required placeholder="demo@fogmode.in" autocomplete="email" />
+            </label>
+            <label>
+              <span>Password</span>
+              <input type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password" />
+            </label>
+            <div id="login-error" class="form-error hidden"></div>
+            <button type="submit" class="btn btn-primary btn-block">Sign In to FOG MODE</button>
+            <button type="button" id="btn-continue-demo" class="btn btn-secondary btn-block">Continue with Seeded Demo Session</button>
+          </form>
+
+          <form id="register-form" class="form-stack hidden">
+            <label>
+              <span>Full name</span>
+              <input type="text" id="reg-name" required placeholder="Priya Nair" />
+            </label>
+            <label>
+              <span>Email address</span>
+              <input type="email" id="reg-email" required placeholder="priya@example.com" autocomplete="email" />
+            </label>
+            <label>
+              <span>Password (min. 8 characters)</span>
+              <input type="password" id="reg-password" required minlength="8" placeholder="Create strong password" autocomplete="new-password" />
+            </label>
+            <div id="reg-error" class="form-error hidden"></div>
+            <button type="submit" class="btn btn-primary btn-block">Create Passenger Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Application Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-lockup" data-nav="landing" style="cursor:pointer;">
+          <div class="brand-icon">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="8" fill="url(#fmGrad3)"/>
+              <path d="M7 11.5h14M7 16.5h10M7 21h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="20.5" cy="19.5" r="3" fill="#c4b5fd"/>
+              <defs><linearGradient id="fmGrad3" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#4f46e5"/><stop offset="1" stop-color="#9333ea"/></linearGradient></defs>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">FOG MODE</span>
+            <span class="brand-tag">Connection Intelligence</span>
+          </div>
+        </div>
+        <button id="sidebar-close" class="icon-btn mobile-only" aria-label="Close navigation">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">◈</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="add-journey">
+          <span class="nav-icon">＋</span><span>Add Journey</span>
+        </button>
+        <button class="nav-item" data-page="analysis">
+          <span class="nav-icon">◎</span><span>Risk Analysis</span>
+        </button>
+        <button class="nav-item" data-page="agents">
+          <span class="nav-icon">⬡</span><span>AI Agents</span>
+        </button>
+        <button class="nav-item" data-page="history">
+          <span class="nav-icon">☰</span><span>Journey History</span>
+        </button>
+        <button class="nav-item" data-page="settings">
+          <span class="nav-icon">⚙</span><span>Settings</span>
+        </button>
+        <button class="nav-item nav-subtle" data-nav="landing">
+          <span class="nav-icon">⌂</span><span>Landing Page</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="runtime-status-card">
+          <div class="rs-row"><span>AI Engine</span><span id="sb-ai-badge" class="mini-pill demo">DEMO</span></div>
+          <div class="rs-row"><span>Train Data</span><span id="sb-data-badge" class="mini-pill sim">SIMULATED</span></div>
+          <div class="rs-row"><span>Auth</span><span id="sb-auth-badge" class="mini-pill auth">LOCAL DEMO</span></div>
+        </div>
+        <div class="user-card">
+          <div id="user-avatar" class="avatar">AS</div>
+          <div class="user-meta">
+            <strong id="user-name">Aarav Sharma (Demo)</strong>
+            <span id="user-email">demo@fogmode.in</span>
+          </div>
+          <button id="btn-logout" class="icon-btn" title="Sign out" aria-label="Sign out">⎋</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+          <div>
+            <h1 id="page-title" class="page-title">Passenger Dashboard</h1>
+            <p id="page-subtitle" class="page-subtitle">Simulated live-style journey monitoring &amp; risk intelligence</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span id="topbar-ai-pill" class="status-pill pill-demo">DEMO AI (Simulated)</span>
+          <span id="topbar-data-pill" class="status-pill pill-simulated">SIMULATED DATA</span>
+          <button id="btn-sample-journey" class="btn btn-secondary btn-sm">✦ Sample Journey</button>
+          <button id="btn-refresh" class="btn btn-secondary btn-sm">↻ Refresh</button>
+          <button class="btn btn-primary btn-sm" data-page-go="add-journey">＋ Add Journey</button>
+        </div>
+      </header>
+
+      <div class="disclaimer-bar">
+        <span><strong>Transparency Notice:</strong> Risk tiers use project-defined demo thresholds (LOW ≥ 30m, MODERATE 10–29m, HIGH &lt; 10m; not official railway standards). Live railway API is not connected; sample updates are clearly marked simulated.</span>
+      </div>
+
+      <main class="content-area">
+        <!-- PAGE: DASHBOARD -->
+        <section id="page-dashboard" class="page-panel active">
+          <div id="dash-spotlight" class="card spotlight-card"></div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Total Journeys</span><span class="kpi-icon navy">🚆</span></div>
+              <div id="kpi-total" class="kpi-value">0</div>
+              <div class="kpi-foot">Monitored itineraries</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Safe Connections</span><span class="kpi-icon green">✓</span></div>
+              <div id="kpi-safe" class="kpi-value">0</div>
+              <div class="kpi-foot">≥ 30 min buffer (LOW)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Moderate Risk</span><span class="kpi-icon amber">!</span></div>
+              <div id="kpi-moderate" class="kpi-value">0</div>
+              <div class="kpi-foot">10–29 min buffer</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>High Risk</span><span class="kpi-icon red">⚠</span></div>
+              <div id="kpi-high" class="kpi-value">0</div>
+              <div class="kpi-foot">&lt; 10 min or negative</div>
+            </div>
+          </div>
+
+          <div class="dash-grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Connection Risk Overview</h2>
+                  <p class="card-sub">Distribution across deterministic Java risk tiers</p>
+                </div>
+                <span id="dash-last-updated" class="timestamp-pill">Updated just now</span>
+              </div>
+              <div class="risk-overview-body">
+                <div class="donut-wrap" id="risk-donut"></div>
+                <div class="legend-list" id="risk-legend"></div>
+              </div>
+              <div id="dash-warnings-strip" class="warnings-strip"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Quick Presentation Presets</h2>
+                  <p class="card-sub">One-click simulated scenarios for live demos</p>
+                </div>
+                <span class="mini-pill sim">SIMULATED</span>
+              </div>
+              <div id="dashboard-presets" class="preset-mini-grid"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Live-Style Train Status Cards</h2>
+                <p class="card-sub">Simulated feed status, delay delta, and data freshness checks</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" data-page-go="history">View All History →</button>
+            </div>
+            <div id="train-status-cards" class="status-cards-grid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Recent Journeys</h2>
+                <p class="card-sub">Select any journey to view full timeline &amp; 3-agent AI analysis</p>
+              </div>
+              <button class="btn btn-primary btn-sm" data-page-go="add-journey">＋ Track New Journey</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Route &amp; Trains</th>
+                    <th>Station</th>
+                    <th>ETA / Dep</th>
+                    <th>Buffer</th>
+                    <th>Risk Level</th>
+                    <th>Freshness</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-journeys-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE: ADD JOURNEY -->
+        <section id="page-add-journey" class="page-panel">
+          <div class="add-journey-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Add Connecting Journey</h2>
+                  <p class="card-sub">Deterministic Java calculation runs immediately on save &amp; preview</p>
+                </div>
+                <span class="mini-pill sim">SIMULATED PROVIDER</span>
+              </div>
+
+              <form id="add-journey-form" class="form-grid-2">
+                <label>
+                  <span>First Train Number *</span>
+                  <input type="text" id="j-first-num" required placeholder="e.g., 12627" maxlength="8" />
+                </label>
+                <label>
+                  <span>Connecting Train Number *</span>
+                  <input type="text" id="j-conn-num" required placeholder="e.g., 12259" maxlength="8" />
+                </label>
+                <label class="span-2">
+                  <span>Connecting Station *</span>
+                  <input type="text" id="j-station" required placeholder="e.g., Agra Cantt (AGC) [Demo]" />
+                </label>
+                <label>
+                  <span>First Train Scheduled Arrival (HH:mm)</span>
+                  <input type="time" id="j-sched-arr" value="14:00" />
+                </label>
+                <label>
+                  <span>First Train Estimated Arrival (HH:mm)</span>
+                  <input type="time" id="j-est-arr" value="14:48" />
+                  <small class="field-hint">Leave empty to test missing-data handling (never invented).</small>
+                </label>
+                <label>
+                  <span>Connecting Train Departure (HH:mm)</span>
+                  <input type="time" id="j-conn-dep" value="15:10" />
+                </label>
+                <label>
+                  <span>Required Transfer Time (minutes) *</span>
+                  <input type="number" id="j-transfer" required min="0" max="360" value="15" />
+                </label>
+                <label>
+                  <span>Data Freshness Simulation</span>
+                  <select id="j-freshness-preset">
+                    <option value="fresh">Fresh telemetry (updated 2 min ago)</option>
+                    <option value="stale">Stale telemetry (updated 45 min ago)</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Journey Notes (optional)</span>
+                  <input type="text" id="j-notes" placeholder="e.g., Winter fog advisory corridor" />
+                </label>
+
+                <div class="span-2 preview-calc-box" id="live-preview-box">
+                  <div class="preview-calc-left">
+                    <div class="preview-calc-label">LIVE DETERMINISTIC BUFFER PREVIEW</div>
+                    <div id="live-preview-formula" class="preview-calc-formula">Departure − (ETA + Transfer)</div>
+                  </div>
+                  <div class="preview-calc-right">
+                    <span id="live-preview-buffer" class="preview-calc-num">--</span>
+                    <span id="live-preview-badge" class="risk-badge risk-indeterminate">PREVIEW</span>
+                  </div>
+                </div>
+
+                <div id="add-journey-error" class="span-2 form-error hidden"></div>
+
+                <div class="span-2 form-actions">
+                  <button type="submit" id="btn-save-analyze" class="btn btn-primary btn-lg">Save &amp; Run 3-Agent Analysis</button>
+                  <button type="button" id="btn-save-only" class="btn btn-secondary">Save Only</button>
+                  <button type="button" id="btn-clear-form" class="btn btn-ghost">Reset</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Demo Journey Presets</h2>
+                  <p class="card-sub">Load realistic scenarios into the form in one click</p>
+                </div>
+              </div>
+              <div id="presets-list" class="preset-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE: CONNECTION RISK ANALYSIS -->
+        <section id="page-analysis" class="page-panel">
+          <div class="analysis-toolbar card">
+            <div class="toolbar-select">
+              <label for="analysis-journey-select">Active Journey</label>
+              <select id="analysis-journey-select"></select>
+            </div>
+            <div class="toolbar-actions">
+              <button id="btn-rerun-analysis" class="btn btn-primary">↻ Re-Run 3-Agent Analysis</button>
+              <button id="btn-export-report" class="btn btn-secondary">↓ Export JSON Report</button>
+              <button id="btn-delete-active" class="btn btn-danger-outline">Delete</button>
+            </div>
+          </div>
+
+          <div id="analysis-content"></div>
+        </section>
+
+        <!-- PAGE: AI AGENT MONITORING -->
+        <section id="page-agents" class="page-panel">
+          <div class="card agent-header-card">
+            <div class="card-header" style="margin-bottom:0;">
+              <div>
+                <h2>Three-Agent Claude AI Pipeline</h2>
+                <p class="card-sub">Inspect execution mode, latency, strict JSON inputs, and validated outputs for each independent agent</p>
+              </div>
+              <div class="agent-toolbar">
+                <select id="agents-journey-select" aria-label="Select journey for agent inspection"></select>
+                <button id="btn-run-agents-now" class="btn btn-primary btn-sm">▶ Execute All 3 Agents</button>
+              </div>
+            </div>
+            <div id="agents-banner" class="inline-notice notice-demo" style="margin-top:16px;"></div>
+          </div>
+
+          <div id="agents-cards-grid" class="agents-grid"></div>
+        </section>
+
+        <!-- PAGE: JOURNEY HISTORY -->
+        <section id="page-history" class="page-panel">
+          <div class="card">
+            <div class="card-header history-header">
+              <div>
+                <h2>Journey History</h2>
+                <p class="card-sub">Cursor-paginated records persisted in the DynamoDB-schema store</p>
+              </div>
+              <div class="filter-bar">
+                <input type="search" id="history-search" placeholder="Search train or station…" />
+                <select id="history-risk-filter" aria-label="Filter by risk level">
+                  <option value="ALL">All Risk Levels</option>
+                  <option value="LOW">LOW (Safe)</option>
+                  <option value="MODERATE">MODERATE</option>
+                  <option value="HIGH">HIGH</option>
+                  <option value="NEGATIVE">Negative / Exceeded</option>
+                  <option value="INDETERMINATE">Indeterminate</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>First → Connecting</th>
+                    <th>Station</th>
+                    <th>Sched / ETA / Dep</th>
+                    <th>Transfer</th>
+                    <th>Buffer</th>
+                    <th>Risk</th>
+                    <th>Updated</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="pagination-bar">
+              <span id="history-count-label">Showing 0 journeys</span>
+              <button id="btn-load-more" class="btn btn-secondary btn-sm hidden">Load More →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE: SETTINGS -->
+        <section id="page-settings" class="page-panel">
+          <div class="dash-grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Passenger Preferences</h2>
+                  <p class="card-sub">Saved to DynamoDB-schema settings partition (`USER#id / SETTINGS`)</p>
+                </div>
+              </div>
+              <form id="settings-form" class="form-stack">
+                <label>
+                  <span>Default Transfer Time (minutes)</span>
+                  <input type="number" id="set-transfer" min="0" max="360" value="15" />
+                </label>
+                <label>
+                  <span>Data Freshness Warning Threshold (minutes)</span>
+                  <input type="number" id="set-stale" min="1" max="180" value="15" />
+                </label>
+                <label>
+                  <span>Auto-Refresh Interval (seconds)</span>
+                  <input type="number" id="set-refresh" min="10" max="300" value="30" />
+                </label>
+                <label>
+                  <span>Preferred Connecting Station</span>
+                  <input type="text" id="set-station" placeholder="New Delhi Junction (NDLS)" />
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="set-alerts" checked />
+                  <span>Enable connection risk alert notifications</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="set-sound" />
+                  <span>Enable subtle audio alert chime (optional)</span>
+                </label>
+                <button type="submit" class="btn btn-primary">Save Preferences</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>System &amp; Cloud Integration Status</h2>
+                  <p class="card-sub">Transparent runtime configuration (secrets are never exposed)</p>
+                </div>
+              </div>
+              <div id="system-status-list" class="kv-list"></div>
+              <div class="inline-notice notice-info" style="margin-top:16px;">
+                <strong>Security Note:</strong> <code>ANTHROPIC_API_KEY</code> and <code>TRAIN_API_KEY</code> are strictly server-side environment variables and never reach browser code.
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="app-footer">
+        <span><strong>FOG MODE</strong> · Your connection. Our intelligence.</span>
+        <span>Demo thresholds: LOW ≥ 30m · MODERATE 10–29m · HIGH &lt; 10m (not official railway standards)</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

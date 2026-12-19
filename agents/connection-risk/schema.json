@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ConnectionRiskAnalysisAgentOutput",
+  "type": "object",
+  "required": [
+    "agent",
+    "riskLevel",
+    "bufferExceeded",
+    "riskScore",
+    "primaryReason",
+    "contributingFactors",
+    "uncertaintyFactors",
+    "explanation",
+    "thresholdDisclaimer",
+    "confidence"
+  ],
+  "properties": {
+    "agent": { "type": "string", "const": "ConnectionRiskAnalysisAgent" },
+    "riskLevel": {
+      "type": "string",
+      "enum": ["LOW", "MODERATE", "HIGH", "INDETERMINATE"]
+    },
+    "availableBufferMinutes": { "type": ["integer", "null"] },
+    "bufferExceeded": { "type": "boolean" },
+    "riskScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "primaryReason": { "type": "string", "minLength": 1 },
+    "contributingFactors": { "type": "array", "items": { "type": "string" } },
+    "uncertaintyFactors": { "type": "array", "items": { "type": "string" } },
+    "explanation": { "type": "string", "minLength": 1 },
+    "thresholdDisclaimer": { "type": "string" },
+    "confidence": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] }
+  },
+  "additionalProperties": false
+}
