@@ -27,8 +27,9 @@ import java.util.Map;
 public class FogModeMain {
 
     public static void main(String[] args) throws Exception {
-        String host = env("FOG_MODE_HOST", "127.0.0.1");
-        int port = parseInt(env("FOG_MODE_PORT", "8080"), 8080);
+        String cloudPort = env("PORT", "");
+        String host = env("FOG_MODE_HOST", cloudPort.isEmpty() ? "127.0.0.1" : "0.0.0.0");
+        int port = parseInt(!cloudPort.isEmpty() ? cloudPort : env("FOG_MODE_PORT", "8080"), 8080);
         int staleMin = parseInt(env("TRAIN_DATA_STALE_MINUTES", "15"), 15);
         int rateLimit = parseInt(env("RATE_LIMIT_REQUESTS_PER_MINUTE", "120"), 120);
         long idemTtl = parseLong(env("IDEMPOTENCY_TTL_SECONDS", "600"), 600);

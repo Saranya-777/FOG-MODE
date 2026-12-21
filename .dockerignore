@@ -1,0 +1,16 @@
+.git
+.github
+.env
+.env.*
+backend/build
+backend/data
+backend/lambda/target
+data
+docs
+tests
+infrastructure
+node_modules
+*.zip
+*.log
+*.class
+*.jar

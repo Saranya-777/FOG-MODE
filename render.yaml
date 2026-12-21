@@ -1,0 +1,20 @@
+# Render Blueprint for FOG MODE Java 21 (Amazon Corretto) Backend
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: fog-mode-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: FOG_MODE_HOST
+        value: 0.0.0.0
+      - key: TRAIN_DATA_PROVIDER
+        value: SIMULATED
+      - key: COGNITO_AUTH_ENFORCED
+        value: "false"
+      - key: ANTHROPIC_MODEL
+        value: claude-3-5-sonnet-latest
+      # Add ANTHROPIC_API_KEY manually in Render Dashboard if enabling real Claude AI

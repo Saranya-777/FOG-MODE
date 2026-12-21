@@ -134,6 +134,8 @@ powershell -ExecutionPolicy Bypass -File .\backend\scripts\run-tests.ps1
 
 > **Note:** On machines with Maven installed, the AWS Lambda shaded JAR can also be built from `backend/lambda/` with `mvn clean package`. Local development works directly via JDK 21 (`javac`/`java`) without needing Maven.
 
+> **Cloud Live Demo (Vercel + Render / Railway):** See [docs/DEPLOYMENT_VERCEL_RENDER.md](docs/DEPLOYMENT_VERCEL_RENDER.md) to deploy the static frontend on **Vercel** (`vercel.json`) paired with the **Java 21 (Amazon Corretto)** Docker backend on **Render** (`Dockerfile`, `render.yaml`) or **Railway**.
+
 ---
 
 ## 10. DEMO Mode Instructions
