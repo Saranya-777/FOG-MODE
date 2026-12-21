@@ -2,11 +2,14 @@
 
 > **Your connection. Our intelligence.**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel)](https://fogmode-zeta.vercel.app/)
 [![Java 21](https://img.shields.io/badge/Java-21%20LTS-orange?logo=openjdk)](https://aws.amazon.com/corretto/)
 [![AWS SAM](https://img.shields.io/badge/AWS-SAM%20%7C%20Lambda%20%7C%20DynamoDB-232F3E?logo=amazonaws)](https://aws.amazon.com/serverless/sam/)
 [![Claude AI](https://img.shields.io/badge/AI-3--Agent%20Claude%20Architecture-7C3AED)](#5-three-claude-ai-agents)
 [![Tests](https://img.shields.io/badge/Automated%20Tests-16%2F16%20Passing-10B981)](#7-technologies-used)
 [![Demo Mode](https://img.shields.io/badge/Mode-DEMO%20Ready%20(No%20API%20Key)-4F46E5)](#10-demo-mode-instructions)
+
+**Live Deployment:** [https://fogmode-zeta.vercel.app/](https://fogmode-zeta.vercel.app/)
 
 ---
 
@@ -134,7 +137,7 @@ powershell -ExecutionPolicy Bypass -File .\backend\scripts\run-tests.ps1
 
 > **Note:** On machines with Maven installed, the AWS Lambda shaded JAR can also be built from `backend/lambda/` with `mvn clean package`. Local development works directly via JDK 21 (`javac`/`java`) without needing Maven.
 
-> **Cloud Live Demo (Vercel + Render / Railway):** See [docs/DEPLOYMENT_VERCEL_RENDER.md](docs/DEPLOYMENT_VERCEL_RENDER.md) to deploy the static frontend on **Vercel** (`vercel.json`) paired with the **Java 21 (Amazon Corretto)** Docker backend on **Render** (`Dockerfile`, `render.yaml`) or **Railway**.
+> **Cloud Live Demo (Vercel + Render / Railway):** Live frontend deployed at [https://fogmode-zeta.vercel.app/](https://fogmode-zeta.vercel.app/). See [docs/DEPLOYMENT_VERCEL_RENDER.md](docs/DEPLOYMENT_VERCEL_RENDER.md) to pair the **Vercel** frontend (`vercel.json`) with the **Java 21 (Amazon Corretto)** Docker backend on **Render** (`Dockerfile`, `render.yaml`) or **Railway**.
 
 ---
 
